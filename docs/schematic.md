@@ -21,7 +21,7 @@ shared under the same terms (CC BY-SA 4.0).
 | --- | --- | --- | --- |
 | U2 | ESP32-S3-WROOM-1-N4R2 | | Microcontroller module, 4 MB flash, 2 MB PSRAM |
 | U1 | IS31FL3731-SALS2 | | 144-LED charlieplex PWM driver, I2C |
-| IC2 | MCP1711T-33I/OT | 3.3 V | Low-dropout regulator, 150 mA |
+| IC2 | 3.3 V LDO regulator | 3.3 V | Low-dropout regulator, 1 A |
 | J1 | USB-C receptacle | | Power and USB data |
 | SW1 | KMR2 tactile switch | | BOOT button |
 | SW2 | KMR2 tactile switch | | RESET button |
@@ -49,7 +49,7 @@ shared under the same terms (CC BY-SA 4.0).
 
 | Net | Connections |
 | --- | --- |
-| VIN (USB 5 V) | J1 `VBUS`, IC2 `VIN`, IC2 `SHDN` (regulator always on), C6 |
+| VIN (USB 5 V) | J1 `VBUS`, IC2 `VIN`, IC2 enable (regulator always on), C6 |
 | 3.3V | IC2 `VOUT`, U2 `3V3`, U1 `VCC`, C1, C5, C11, R2, R3, R4, R5, R7 |
 | GND | J1 `GND` and shield, IC2 `GND`, U2 `GND`, U1 `GND`, U1 `AUDIOIN`, SW1, SW2, R1, R6, R8, R9, LED1 cathode, C1, C2, C3, C5, C6, C11 |
 

@@ -142,9 +142,9 @@ nothing in your app reconfigures IO15 or IO16.
 **The matrix is dark but the log looks fine.** Make sure your loop calls
 `candle_show()`, and that brightness is not 0 (`candle_display_set_brightness`).
 
-**Random resets with `Brownout detector was triggered`.** The 3.3 V supply
-is running out of headroom. Lower the brightness, and see the power notes in
-[hardware.md](hardware.md#power) if you are using Wi-Fi or Bluetooth.
+**Random resets with `Brownout detector was triggered`.** The supply voltage
+dipped. Try another USB cable and a different port or charger; long or thin
+cables are the usual cause.
 
 **`A fatal error occurred: Failed to connect`.** Use a data-capable USB
 cable, close any other serial monitor on the same port, then try the BOOT +

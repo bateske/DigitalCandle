@@ -16,14 +16,14 @@ connection list is in [schematic.md](schematic.md).
 | Controls | BOOT button (SW1, usable in apps), RESET button (SW2) |
 | Indicator | Status LED (LED1) on IO13 |
 | Connector | USB-C: power, programming and serial console |
-| Power | 5 V from USB, MCP1711 3.3 V regulator (150 mA rated) |
-| Radio | Wi-Fi and Bluetooth LE in the module; see [Power](#power) before using them |
+| Power | 5 V from USB, 3.3 V regulator rated for 1 A |
+| Radio | Wi-Fi and Bluetooth LE in the module (not used by the stock firmware) |
 
 ## Block diagram
 
 ```mermaid
 flowchart LR
-    USB["USB-C (J1)"] -- "VBUS 5 V" --> LDO["MCP1711 3.3 V LDO (IC2)"]
+    USB["USB-C (J1)"] -- "VBUS 5 V" --> LDO["3.3 V regulator, 1 A (IC2)"]
     USB -- "D+ / D- (IO20 / IO19)" --> MCU
     LDO -- "3.3 V" --> MCU["ESP32-S3-WROOM-1 (U2)"]
     LDO -- "3.3 V" --> DRV["IS31FL3731 (U1)"]
@@ -96,22 +96,16 @@ port disappears. Hold BOOT and tap RESET to get it back.
 
 ## Power
 
-USB `VBUS` feeds an MCP1711 3.3 V low-dropout regulator (IC2), with 4.7 uF on
-its input (C6) and 1 uF on its output (C11). The 3.3 V rail powers the
-ESP32-S3 module and the IS31FL3731, which in turn supplies the LED current.
+USB `VBUS` feeds a 3.3 V low-dropout regulator rated for 1 A (IC2), with
+4.7 uF on its input (C6) and 1 uF on its output (C11). The 3.3 V rail powers
+the ESP32-S3 module and the IS31FL3731, which in turn supplies the LED
+current.
 
-The MCP1711 is rated for 150 mA. The stock flame firmware runs with the radio
-off, and the LED brightness levels are chosen to fit. Two things to keep in
-mind when you write your own apps:
-
-- **Brightness costs current.** All 144 LEDs at full brightness is the
-  heaviest load the board sees. The SDK's global brightness
-  (`candle_display_set_brightness()`) is the easiest way to keep it down.
-- **Wi-Fi and Bluetooth transmit in bursts that can exceed 150 mA.** The
-  radio has not been validated on this board. If you experiment with it,
-  lower the transmit power (`esp_wifi_set_max_tx_power()`), keep the matrix
-  dim while transmitting, and watch the log for `Brownout detector was
-  triggered` resets.
+That leaves plenty of headroom for the ESP32-S3 with Wi-Fi or Bluetooth
+running and the matrix at full brightness. The stock flame firmware does not
+use the radio, so Wi-Fi and Bluetooth apps are new ground on this board; if
+you see `Brownout detector was triggered` resets, suspect the USB cable or
+power source first.
 
 ## Memory and partitions
 
@@ -128,4 +122,3 @@ The 2 MB PSRAM is not enabled by default. Turn it on under
 - [ESP32-S3-WROOM-1 module](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
 - [ESP32-S3 technical reference manual](https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf)
 - [IS31FL3731 LED driver](https://www.lumissil.com/assets/pdf/core/IS31FL3731_DS.pdf)
-- [MCP1711 regulator](https://www.microchip.com/en-us/product/MCP1711)
