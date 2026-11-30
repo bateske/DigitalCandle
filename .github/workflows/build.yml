@@ -1,0 +1,23 @@
+name: Build examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        idf: [v5.3.2, v6.0.1]
+        example: [blank, hello_candle, scroll_text, button, life]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ${{ matrix.example }} with ESP-IDF ${{ matrix.idf }}
+        uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: ${{ matrix.idf }}
+          target: esp32s3
+          path: examples/${{ matrix.example }}

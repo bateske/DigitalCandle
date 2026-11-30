@@ -1,0 +1,12 @@
+menu "Digital Candle"
+
+    config CANDLE_I2C_FREQ_HZ
+        int "LED driver I2C clock (Hz)"
+        range 10000 400000
+        default 100000
+        help
+            Clock for the I2C bus to the IS31FL3731. 100 kHz is what the stock
+            firmware ships with. 400 kHz cuts the time to send a frame from
+            about 15 ms to about 4 ms, which helps above 30 frames per second.
+
+endmenu

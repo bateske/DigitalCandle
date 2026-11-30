@@ -1,0 +1,8 @@
+version: "0.1.0"
+description: Board support for the Digital Candle (ESP32-S3 + IS31FL3731 9x16 LED matrix)
+url: https://github.com/bateske/DigitalCandle
+license: MIT
+targets:
+  - esp32s3
+dependencies:
+  idf: ">=5.3"

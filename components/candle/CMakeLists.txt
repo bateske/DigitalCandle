@@ -1,0 +1,15 @@
+idf_component_register(
+    SRCS
+        "src/candle.c"
+        "src/candle_display.c"
+        "src/candle_font.c"
+        "src/candle_gfx.c"
+        "src/candle_input.c"
+    INCLUDE_DIRS
+        "include"
+    REQUIRES
+        esp_driver_gpio
+        esp_driver_i2c
+    PRIV_REQUIRES
+        esp_timer
+)

@@ -16,5 +16,75 @@
 
 ---
 
-The firmware, the model and the tools for writing your own apps for the matrix will be
-published here.
+Inside every Digital Candle is an ESP32-S3 and a 9 x 16 matrix of amber LEDs.
+This repository is the developer kit for that hardware: an SDK for drawing on
+the matrix, example apps, and documentation of the board down to the
+schematic. If you own a candle, you can write your own programs for it.
+
+## Start here
+
+1. **[Back up your candle](docs/backup-and-restore.md).** Your own apps replace
+   the flame firmware. A two-minute backup lets you put it back.
+2. **[Getting started](docs/getting-started.md).** Install ESP-IDF, build an
+   example, flash it, write your first app.
+3. **[SDK reference](docs/api.md).** Every function, with examples.
+
+```c
+#include "candle.h"
+
+void app_main(void)
+{
+    ESP_ERROR_CHECK(candle_init());
+    candle_canvas_t canvas;
+
+    while (true) {
+        candle_clear(&canvas, 0);
+        candle_text(&canvas, &candle_font_5x7, 0, 4, "HI", 255); /* 9 columns wide, exactly fits */
+        candle_show(&canvas);
+        candle_frame_sync(30);
+    }
+}
+```
+
+## Documentation
+
+| | |
+| --- | --- |
+| [Getting started](docs/getting-started.md) | Toolchain, building, flashing, recovering a candle that stops responding |
+| [Backup and restore](docs/backup-and-restore.md) | Saving the stock flame firmware and writing it back |
+| [SDK reference](docs/api.md) | Drawing, text, display, button, status LED |
+| [The display](docs/display.md) | Coordinates, brightness, lightness correction, frame timing |
+| [Hardware](docs/hardware.md) | Pin map, buttons, USB, power budget, memory |
+| [Schematic](docs/schematic.md) | Every part and every net on the board |
+| [Examples](examples/README.md) | Five complete apps to build and modify |
+
+## What is in this repository
+
+```
+components/candle/   the SDK, as an ESP-IDF component
+examples/            ready-to-build example apps
+docs/                documentation
+firmware/            reserved for the stock flame firmware (not yet published)
+```
+
+The hardware at a glance: ESP32-S3-WROOM-1 (4 MB flash, 2 MB PSRAM), ISSI
+IS31FL3731 LED driver over I2C, 144 amber LEDs with 8-bit brightness each,
+one user button, one status LED, USB-C for power, flashing and the serial
+console. Development uses Espressif's ESP-IDF (v5.3 or newer; tested with
+v6.0.1).
+
+## What is not here yet
+
+The flame itself. The firmware that runs the flame, the neural network
+behind it and the tools that trained it are not published at this point. The
+`firmware/` folder is where the stock firmware's source will go when it is,
+built on the same SDK as everything else here. Board layout files are not
+published; the schematic is documented in full.
+
+## License
+
+Software (the SDK and examples): [MIT](LICENSE).
+
+Schematic documentation: Creative Commons Attribution-ShareAlike 4.0, as it
+builds on Adafruit's open source IS31FL3731 design. See
+[docs/schematic.md](docs/schematic.md#credit).
